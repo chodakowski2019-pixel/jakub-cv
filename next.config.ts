@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 1.12: jakość 90 dla zrzutów i certyfikatu na /poznaj (Next 16 dopuszcza tylko jakości z tej listy, domyślnie samo 75).
+  images: { qualities: [75, 90] },
   // 31.10: mapa witryny działa na żywo i czyta artykuły bloga z dysku, więc pliki .md muszą trafić do funkcji.
   outputFileTracingIncludes: { "/sitemap.xml": ["./content/bruno-blog/**/*", "./content/blog-ai/**/*", "./content/narzedzia-ai/**/*"] },
   // 21.11 (USER_001: „bez podglądu, to ma być podstrona”): blog o AI = /blog, katalog narzędzi AI = /ai (app/blog, app/ai).

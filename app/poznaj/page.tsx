@@ -169,7 +169,9 @@ export default function Page() {
     <div className="pz-root">
       {/* Tło: zdjęcie z wykładu, stoi w miejscu, karty przewijają się po nim */}
       <div className="pz-tlo">
-        <Image src="/talk-crash-mondays.png" alt="Jakub Chodakowski prowadzi wykład o AI, na ekranach slajd z przykładem Żabki" fill priority sizes="100vw" />
+        {/* 1.12: tło z własnego pliku (public/poznaj-tlo.webp = talk-crash-mondays.png w pełnych 1614 px, lekko wyostrzone, WebP 90),
+            bez pomniejszania przez Next. Wcześniej telefon dostawał 1200 px przy obrazie rozciągniętym na ok. 3900 px ekranu = rozmycie. */}
+        <Image src="/poznaj-tlo.webp" alt="Jakub Chodakowski prowadzi wykład o AI, na ekranach slajd z przykładem Żabki" fill priority unoptimized sizes="100vw" />
         <span className="pz-tlo-cien" aria-hidden />
       </div>
 
@@ -216,7 +218,7 @@ export default function Page() {
               <p className="pz-data">Czerwiec 2024</p>
               <Tresc wpis={T.szkolenie} />
               <figure className="pz-obraz">
-                <Image src="/cert-ai-managers.png" alt="Certyfikat AI for Managers, Elephant AI, Jakub Chodakowski, 20 czerwca 2024" width={1798} height={1274} sizes="(max-width: 720px) 80vw, 560px" />
+                <Image src="/cert-ai-managers.png" alt="Certyfikat AI for Managers, Elephant AI, Jakub Chodakowski, 20 czerwca 2024" width={1798} height={1274} sizes="(max-width: 720px) 80vw, 560px" quality={90} />
               </figure>
             </article>
           </li>
@@ -236,10 +238,10 @@ export default function Page() {
                      (karta „Gross volume” z wykresem miesięcznym zdjęta ze strony, plik public/poznaj-stripe-miesiace.png został na dysku).
                   2) public/poznaj-stripe.png = lista wpłat (bez adresów e-mail klientów). */}
               <figure className="pz-obraz">
-                <Image src="/poznaj-stripe-platnosci.png" alt="Zrzut z panelu Stripe, karta Payments: Succeeded zł17,745.00, Refunded zł200.00, Failed zł250.00" width={697} height={719} sizes="(max-width: 720px) 80vw, 560px" />
+                <Image src="/poznaj-stripe-platnosci.png" alt="Zrzut z panelu Stripe, karta Payments: Succeeded zł17,745.00, Refunded zł200.00, Failed zł250.00" width={697} height={719} sizes="(max-width: 720px) 80vw, 560px" quality={90} />
               </figure>
               <figure className="pz-obraz">
-                <Image src="/poznaj-stripe.png" alt="Zrzut z panelu Stripe: lista wpłat od 4 sierpnia do 4 września, kwoty od 50 zł do 950 zł, prawie wszystkie ze statusem Succeeded" width={910} height={908} sizes="(max-width: 720px) 80vw, 560px" />
+                <Image src="/poznaj-stripe.png" alt="Zrzut z panelu Stripe: lista wpłat od 4 sierpnia do 4 września, kwoty od 50 zł do 950 zł, prawie wszystkie ze statusem Succeeded" width={910} height={908} sizes="(max-width: 720px) 80vw, 560px" quality={90} />
               </figure>
             </article>
           </li>
