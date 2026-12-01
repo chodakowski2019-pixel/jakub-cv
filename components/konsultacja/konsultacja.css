@@ -1,0 +1,80 @@
+/* 1.12.2026, wersja 4: /konsultacja wygląda 1:1 jak kalendarz salesbruno (/brunodemo).
+   Cały wygląd bierze się z components/podglad/bruno-lp/bruno-lp.module.css (te same klasy).
+   Tutaj tylko to, czego wzór nie ma: licznik pod tytułem, blok „Bardzo ważne”, pole tekstowe po zapisie.
+   Kolory i rozmiary wzięte ze wzoru: czerń #000, szarość rgba(0,0,0,0.06), tekst #444, etykiety 12 px.
+   Poprzednie wersje: _wersje/. */
+
+/* Napis na górze jest dłuższy niż „Bruno AI”: na telefonie ma zostać w jednej linii. */
+.kn-logo { white-space: nowrap; }
+
+/* Pierwszy ekran (USER_001 1.12): nagłówek nad oknem, w oknie tabelka z faktami i przycisk. */
+.kn-start-tytul {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  padding: 0 4px;
+  text-align: center;
+  font-weight: 500;
+  font-size: clamp(20px, 5.6vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.kn-podkreslone { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.17em; }
+.kn-fakty { margin: 0; }
+.kn-fakty > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 54px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.kn-fakty > div:first-child { padding-top: 0; min-height: 44px; }
+.kn-fakty > div:last-child { border-bottom: 0; padding-bottom: 0; min-height: 44px; }
+.kn-fakty dt { font-size: 14.5px; line-height: 1.35; color: var(--muted); }
+.kn-fakty dd { margin: 0; font-size: 15.5px; line-height: 1.35; font-weight: 600; color: var(--ink); text-align: right; }
+.kn-licznik-cyfry { display: inline-flex; gap: 3px; vertical-align: middle; }
+.kn-cyfra {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 32px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  overflow: hidden;
+}
+.kn-cyfra b { display: block; font-weight: inherit; animation: kn-cyfra 0.3s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes kn-cyfra { from { opacity: 0; transform: translateY(55%); } }
+
+/* Komunikat z serwera może mieć dwa akapity (pusta linia między zdaniami). */
+.kn-err { white-space: pre-line; }
+
+/* Krok 2: dzień tygodnia po polsku (wzór robi wielką literę w każdym słowie, czyli „Grudnia”) */
+.kn-dzien-tytul { text-transform: none; }
+.kn-dzien-tytul::first-letter { text-transform: uppercase; }
+
+/* Okno po zapisie: informacje w tym samym oknie */
+.kn-ok-h1 { font-size: clamp(28px, 6.4vw, 40px) !important; }
+.kn-ok-kiedy::first-letter { text-transform: uppercase; }
+.kn-wazne { margin-top: 24px; padding: 18px 20px; border-radius: 14px; background: rgba(0, 0, 0, 0.045); }
+/* USER_001 1.12: „Bardzo ważne” na czerwono i na środku (czerwień jak w etykietach błędów wzoru). */
+.kn-wazne h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: #dc2626; text-align: center; }
+.kn-wazne ol { margin: 10px 0 0; padding: 0 0 0 20px; list-style: decimal; }
+.kn-wazne li { margin: 8px 0 0; padding-left: 4px; font-size: 14.5px; line-height: 1.6; color: #444; }
+.kn-wazne li::marker { font-weight: 600; color: var(--ink); }
+.kn-ai { margin-top: 24px; }
+.kn-textarea { display: block; height: auto; min-height: 112px; padding: 12px 16px; line-height: 1.5; resize: vertical; }
+.kn-stan { margin-top: 12px; }
+/* Po wysłaniu: ptaszek i napis zamiast pola i przycisku. */
+.kn-wyslane { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; min-height: 54px; font-size: 16px; font-weight: 600; color: var(--ink); animation: kn-wyslane 0.25s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.kn-wyslane svg { flex: none; width: 30px; height: 30px; padding: 5px; border-radius: 50%; background: #000; color: #fff; }
+@keyframes kn-wyslane { from { opacity: 0; transform: scale(0.96); } }
+
+/* Przycisk pod oknem: kształt przycisku LinkedIn ze wzoru, kolor ciemnych przycisków (to już nie LinkedIn). */
+.kn-poznaj { background: #262626 !important; padding: 0 22px 0 7px !important; }
+/* USER_001 1.12: zdjęcie w kółku przed napisem. */
+.kn-poznaj-foto { flex: none; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.kn-poznaj:hover { background: #000 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kn-cyfra b, .kn-wyslane { animation: none; }
+}
