@@ -315,9 +315,9 @@ export default function Konsultacja({ zrodlo }: { zrodlo: string }) {
               </div>
             )}
           </div>
-          {/* Pod oknem, w miejscu przycisku LinkedIn ze wzoru (USER_001 1.12): „Poznaj mnie przed spotkaniem” → strona „O mnie”
+          {/* Pod oknem, w miejscu przycisku LinkedIn ze wzoru (USER_001 1.12): „Poznaj mnie przed spotkaniem” → strona /poznaj (app/poznaj); wcześniej
               (/aboutme: oś czasu pracy, nauki i AI, certyfikaty, wystąpienia). Nowa karta, żeby potwierdzenie zostało otwarte. */}
-          <a className={`${s.linkedin} kn-poznaj`} href="/aboutme" target="_blank" rel="noopener">
+          <a className={`${s.linkedin} kn-poznaj`} href="/poznaj" target="_blank" rel="noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/jakub-224.jpg" alt="" width={34} height={34} className="kn-poznaj-foto" />
             Poznaj mnie przed spotkaniem
