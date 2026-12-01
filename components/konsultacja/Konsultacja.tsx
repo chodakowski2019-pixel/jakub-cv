@@ -249,11 +249,31 @@ export default function Konsultacja({ zrodlo }: { zrodlo: string }) {
             {/* Treść i układ podane przez USER_001 1.12: nagłówek czerwony i na środku, ponumerowane punkty (punkt „To Twoja jedyna bezpłatna konsultacja.” usunięty). */}
             <div className="kn-wazne">
               <h2>Bardzo ważne</h2>
+              {/* USER_001 1.12: punkty 1 i 2 w czarnych kółkach, najważniejsze słowa pogrubione i podkreślone. */}
               <ol>
                 <li>
-                  Po zakończeniu konsultacji będzie możliwość omówienia współpracy ze mną. Ceny wahają się od {CENY[0]} do {CENY[2]}.
+                  <span className="kn-wazne-nr" aria-hidden>
+                    1
+                  </span>
+                  <div>
+                    <p>
+                      Po zakończeniu konsultacji będzie możliwość omówienia <b className="kn-bez-podkreslenia">współpracy ze mną</b>.
+                    </p>
+                    <p className="kn-wazne-ceny">
+                      <u>
+                        Ceny wahają się od {CENY[0]} do {CENY[2]}.
+                      </u>
+                    </p>
+                  </div>
                 </li>
-                <li>Z racji dużego zainteresowania współpracę ze mną można podjąć tylko podczas tej rozmowy.</li>
+                <li>
+                  <span className="kn-wazne-nr" aria-hidden>
+                    2
+                  </span>
+                  <p>
+                    Z racji dużego zainteresowania <u>decyzję o współpracy ze mną</u> można <b className="kn-bez-podkreslenia">podjąć tylko podczas tej rozmowy</b>.
+                  </p>
+                </li>
               </ol>
             </div>
 

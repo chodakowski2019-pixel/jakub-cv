@@ -106,7 +106,7 @@ export async function POST(req: Request) {
         "Termin przestał pasować? Odpisz na tego maila przed rozmową.",
         "",
         "Po zakończeniu konsultacji będzie możliwość omówienia współpracy ze mną. Ceny wahają się od 5 000 zł do 20 000 zł.",
-        "Z racji dużego zainteresowania współpracę ze mną można podjąć tylko podczas tej rozmowy.",
+        "Z racji dużego zainteresowania decyzję o współpracy ze mną można podjąć tylko podczas tej rozmowy.",
         "",
         "Przed rozmową opisz swoje doświadczenie z AI. Możesz odpisać na tego maila.",
         "",
@@ -122,7 +122,7 @@ export async function POST(req: Request) {
 <tr><td style="padding-top:14px;font-size:16px;line-height:1.6">Cześć ${esc(data.imie)},<br>dzwonię <b>${esc(kiedy)}</b> na numer <b>${esc(numer)}</b>. Odbierz, nawet jeśli nie znasz numeru. Rozmowa trwa 15 minut.</td></tr>
 <tr><td style="padding-top:14px;font-size:16px;line-height:1.6">Termin przestał pasować? Odpisz na tego maila przed rozmową.</td></tr>
 <tr><td style="padding-top:14px;font-size:16px;line-height:1.6">Po zakończeniu konsultacji będzie możliwość omówienia współpracy ze mną. Ceny wahają się od 5 000 zł do 20 000 zł.</td></tr>
-<tr><td style="padding-top:14px;font-size:16px;line-height:1.6">Z racji dużego zainteresowania współpracę ze mną można podjąć tylko podczas tej rozmowy.</td></tr>
+<tr><td style="padding-top:14px;font-size:16px;line-height:1.6">Z racji dużego zainteresowania decyzję o współpracy ze mną można podjąć tylko podczas tej rozmowy.</td></tr>
 <tr><td style="padding-top:18px;font-size:16px;line-height:1.6">Przed rozmową opisz swoje doświadczenie z AI. Możesz odpisać na tego maila.</td></tr>
 <tr><td style="padding-top:24px"><a href="${esc(google)}" style="display:inline-block;background:#0b0b0b;color:#ffffff;text-decoration:none;border-radius:999px;padding:12px 22px;font-size:15px">Dodaj do Kalendarza Google</a></td></tr>
 <tr><td style="padding-top:18px;font-size:14px;line-height:1.6;color:#6b6b6b">Outlook albo Kalendarz Apple: otwórz zaproszenie w załączniku.</td></tr>
