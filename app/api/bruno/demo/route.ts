@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { supabaseAdmin } from "@/lib/supabase";
-import { SKRZYNKA_JAKUBA } from "@/lib/bruno/mail";
+import { BRUNO_MAILE_WYLACZONE, SKRZYNKA_JAKUBA } from "@/lib/bruno/mail";
 import { DEMO_MINUT, ORGANIZATOR_DEMO, slotyMiesiaca, zaproszenieIcs } from "@/lib/bruno/demo-terminy";
 import { mailPotwierdzenieDemo } from "@/lib/bruno/mail-demo";
 
@@ -25,7 +25,8 @@ async function zajete(): Promise<Set<string>> {
 const esc = (v: unknown) => String(v ?? "").replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]!);
 
 function resend() {
-  return process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+  // 02.12 (USER_001): wyłącznik maili Bruno (lib/bruno/mail.ts).
+  return !BRUNO_MAILE_WYLACZONE && process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 }
 
 export async function GET() {

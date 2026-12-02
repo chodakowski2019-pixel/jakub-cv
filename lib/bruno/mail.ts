@@ -18,8 +18,14 @@ export function bazaUrl(jezyk?: string | null) {
   return DOMENA[jezykLubDomyslny(jezyk)];
 }
 
+/**
+ * 02.12 (USER_001): WYŁĄCZNIK. Wszystkie automatyczne maile Bruno AI wyłączone (do klientów i do Jakuba).
+ * Przypomnienia z crona, powiadomienia z formularzy, webinar, demo, nowe hasło. Włączenie = false.
+ */
+export const BRUNO_MAILE_WYLACZONE = true;
+
 export function mailDziala() {
-  return Boolean(process.env.RESEND_API_KEY);
+  return !BRUNO_MAILE_WYLACZONE && Boolean(process.env.RESEND_API_KEY);
 }
 
 /**
@@ -56,6 +62,8 @@ export async function wyslij(args: {
   scheduledAt?: string;
 }): Promise<{ ok: true; pominiety?: boolean; id?: string | null }> {
   const rodzaj = args.rodzaj ?? "inny";
+  // 02.12 (USER_001): wyłącznik, żaden mail nie wychodzi.
+  if (BRUNO_MAILE_WYLACZONE) return { ok: true, pominiety: true };
   // 24.11 (USER_001): konta demo (@demo.salesbruno.pl, = DOMENA_DEMO w demo-zespol.ts) nie mają skrzynki (brak MX).
   // Ok. 35 maili dziennie wracało jako niedoręczone i psuło opinię domeny jakubchodakowski.com. Żadnej wysyłki, bez zapisu.
   if (args.do.trim().toLowerCase().endsWith("@demo.salesbruno.pl")) return { ok: true, pominiety: true };
